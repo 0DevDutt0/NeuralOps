@@ -5,11 +5,11 @@
 [![CI](https://github.com/0DevDutt0/NeuralOps/actions/workflows/ci.yml/badge.svg?branch=main)](https://github.com/0DevDutt0/NeuralOps/actions/workflows/ci.yml)
 [![MIT license](https://img.shields.io/badge/license-MIT-blue.svg)](LICENSE)
 
-[Run the demo](#run-the-demo) · [Benchmark results](Demo/README.md) · [Run with a live provider](#run-with-a-live-provider)
+[Run the demo](#run-the-demo) · [Demo walkthrough](#demo-walkthrough) · [Benchmark results](Demo/README.md) · [Run with a live provider](#run-with-a-live-provider)
 
 [![NeuralOps dashboard mockup showing prompt comparison, evaluation, release controls, and cost tracking](Demo/Thumbnail.png)](#run-the-demo)
 
-*The mockup uses illustrative data. See the [18-case benchmark](Demo/README.md) for the reproducible results.*
+*The mockup uses illustrative data. The [walkthrough screenshots](#demo-walkthrough) come from the running demo, and the [18-case benchmark](Demo/README.md) has the reproducible results.*
 
 ## Run the demo
 
@@ -43,6 +43,38 @@ python -m neuralops.demo --benchmark
 ```
 
 The API docs are at [localhost:8000/docs](http://localhost:8000/docs) while the demo server is running. See the [benchmark, limitations, and recording notes](Demo/README.md).
+
+## Demo walkthrough
+
+These screenshots come from the seeded demo, captured with Streamlit's dark theme. The dashboard follows your browser's light or dark setting, so your view may differ. Scores and statistics should match when you run the demo, while IDs and dates will differ. The benchmark is synthetic and uses deterministic responders, so the numbers illustrate the workflow rather than show how a live model would perform. The [benchmark notes](Demo/README.md) explain the limits.
+
+**1. Prompt versions.** Prompt Manager lists the two versions of the Customer support prompt. The baseline, `1.0.0`, is active. Activate and Rollback stay disabled while the selected release version is already the active one.
+
+![Prompt Manager listing versions 1.0.0 (active) and 2.0.0 of the Customer support prompt](Demo/demo-01-prompt-versions.png)
+
+**2. Version diff.** Compute Diff shows a unified diff of `1.0.0` against `2.0.0`. The challenger rewrites one line of the instruction, so the diff has one addition and one deletion.
+
+![Version Diff section showing one added and one deleted line between 1.0.0 and 2.0.0](Demo/demo-02-version-diff.png)
+
+**3. Paired result.** The completed experiment ran both versions on the same 18 cases. Version B averages 9.4 and version A 6.28. The mean difference is +3.12 points, with a 95% confidence interval of [+1.84, +4.39] and a paired p-value of 7.71e-05. The dashboard recommends B and leaves the active version unchanged.
+
+![Experiments page showing the completed benchmark with mean scores, the confidence interval and the paired p-value](Demo/demo-03-experiment-result.png)
+
+**4. Trial comparison.** Inspect a trial puts both answers to one case side by side. For "Can I get my money back?", version A sends the customer to support and scores 4.30. Version B states the refund window and the payment method and scores 9.40.
+
+![The "Can I get my money back?" trial with version A's escalation and version B's refund answer](Demo/demo-04-trial-comparison.png)
+
+**5. Activate.** Choose `2.0.0` under Release version and select Activate. The active-version caption and the check mark in the versions table both move to `2.0.0`.
+
+![Prompt Manager after activating 2.0.0](Demo/demo-05-activate.png)
+
+**6. Rollback.** Choose `1.0.0` and select Rollback to restore the baseline.
+
+![Prompt Manager after rolling back to 1.0.0](Demo/demo-06-rollback.png)
+
+**7. Cost tracker.** Cost Tracker totals the usage recorded for the 18 trials: 11,563 tokens and $0.000000 of estimated cost, because the demo calls no provider. The chart has no bars for the same reason. The table breaks usage down by stage and model for generation and judging.
+
+![Cost Tracker showing usage recorded for 18 of 18 trials, 11,563 tokens and zero estimated cost](Demo/demo-07-cost-tracker.png)
 
 ## How experiments work
 
